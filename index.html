@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyf Hartlike Kersverrassings</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px 40px;
+    background: #18090b; color: #f7e7c4;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  main { width: min(1100px, 100%); margin: 0 auto; }
+  h1 { text-align: center; color: #e7c47b; font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 8px 0 8px; }
+  .intro { text-align: center; color: #e9d8bb; margin: 0 0 28px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+  .card { border: 1px solid #9e783e; border-radius: 12px; padding: 14px; background: #2a1013; text-align: center; }
+  .card h2 { color: #e7c47b; font-size: 1.1rem; margin: 4px 0 12px; }
+  .card img.preview { display: block; width: 100%; height: auto; border-radius: 5px; }
+  .qr { display: block; width: 150px; height: 150px; margin: 14px auto 6px; background: white; padding: 6px; }
+  .hint { color: #e9d8bb; font-size: .9rem; margin: 6px 0 0; }
+  .single { text-align: center; }
+  .single img { display: block; width: min(900px, 100%); height: auto; margin: 0 auto; }
+  .back { display: inline-block; margin: 0 0 18px; color: #f0d69f; }
+  @media print {
+    body { background: white; color: black; }
+    .card { break-inside: avoid; background: white; color: black; }
+    .card h2, h1 { color: #7b1d24; }
+    .intro, .hint { color: #222; }
+  }
+</style>
+</head>
+<body>
+<main>
+<script>
+const cards = [
+  { title: "My Koningin", file: "Kaart_1_My_Koningin.png" },
+  { title: "My Mooiste", file: "Kaart_2_My_Mooiste.png" },
+  { title: "My Alles", file: "Kaart_3_My_Alles.png" },
+  { title: "My Een en Enigste", file: "Kaart_4_My_Een_en_Enigste.png" },
+  { title: "Vir Ewig Myne", file: "Kaart_5_Vir_Ewig_Myne.png" }
+];
+const folder = "01-Kersfees-en-QR-projekte/";
+const params = new URLSearchParams(location.search);
+const selected = Number(params.get("kaart"));
+if (Number.isInteger(selected) && selected >= 1 && selected <= cards.length) {
+  const card = cards[selected - 1];
+  document.write('<section class="single"><a class="back" href="./">← Terug na al vyf kaarte</a><img src="' + folder + card.file + '" alt="' + card.title + '"></section>');
+} else {
+  document.write('<h1>Vyf Hartlike Kersverrassings</h1>');
+  document.write('<p class="intro">Skandeer die QR-kode om die betrokke kaart oop te maak.</p>');
+  document.write('<section class="cards">');
+  cards.forEach((card, i) => {
+    const target = location.origin + location.pathname + "?kaart=" + (i + 1);
+    const qr = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&format=png&data=" + encodeURIComponent(target);
+    document.write('<article class="card"><h2>' + card.title + '</h2>');
+    document.write('<a href="?kaart=' + (i + 1) + '"><img class="preview" src="' + folder + card.file + '" alt="' + card.title + '"></a>');
+    document.write('<img class="qr" src="' + qr + '" alt="QR-kode vir ' + card.title + '">');
+    document.write('<p class="hint">QR-kode ' + (i + 1) + '</p></article>');
+  });
+  document.write('</section>');
+}
+</script>
+</main>
+</body>
+</html>
